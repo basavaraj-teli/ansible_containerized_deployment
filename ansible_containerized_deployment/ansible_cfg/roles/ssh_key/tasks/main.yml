@@ -1,0 +1,15 @@
+---
+# tasks file for ssh_key if stored in AWS secrets manager
+- name: Fetch SSH private key from Secrets Manager
+  set_fact:
+    ssh_key_content: "{{ lookup('amazon.aws.aws_secret', secret_name) }}"
+  delegate_to: localhost
+  no_log: true  # Prevents the key from appearing in logs
+
+- name: Save key to a temporary file
+  copy:
+    content: "{{ ssh_key_content }}"
+    dest: "{{ temp_key_path }}"
+    mode: '0600'
+  delegate_to: localhost
+  no_log: true

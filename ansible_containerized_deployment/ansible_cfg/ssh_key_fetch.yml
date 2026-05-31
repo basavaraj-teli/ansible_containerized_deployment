@@ -1,0 +1,5 @@
+---
+- name: Fetch ssh key from AWS secrets manager
+  hosts: localhost
+  roles:
+    - ssh_key

@@ -1,0 +1,4 @@
+---
+# vars file for ssh_key
+secret_name: "bastion_key3"
+temp_key_path: "/home/ec2-user/ansible/id_rsa_aws"

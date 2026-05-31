@@ -1,0 +1,6 @@
+---
+- name: Deploy python web app on docker
+  hosts: all
+  become: true
+  roles:
+    - docker
