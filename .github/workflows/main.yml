@@ -1,0 +1,29 @@
+name: "Local Terraform Workflow"
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allows you to manually click and trigger the script from GitHub UI
+
+jobs:
+  terraform_local:
+    name: "Run Terraform Locally"
+    runs-on: self-hosted # <--- Instructs GitHub to target your local machine
+
+    steps:
+      # Step 1: Pull the latest script code into the local runner workspace
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Initialize Terraform configurations locally
+      - name: Terraform Init
+        run: terraform init
+
+      # Step 3: Preview changes to verify accuracy
+      - name: Terraform Plan
+        run: terraform plan
+
+      # Step 4: Execute the plan (Optional: comment out if you only want to plan changes)
+      - name: Terraform Apply
+        run: terraform apply -auto-approve
